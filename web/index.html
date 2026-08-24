@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Synthetic claims triage assistant prototype"
+    />
+    <title>Claims Triage Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <h1>Claims Triage Assistant</h1>
+        <p>
+          Classify synthetic claim messages, retrieve relevant handling
+          guidance, and produce a structured next action.
+        </p>
+      </header>
+
+      <section class="panel settings" aria-labelledby="settings-heading">
+        <div>
+          <h2 id="settings-heading">Session settings</h2>
+          <p>
+            Guidance defaults to the bundled assignment snippets. A Gemini key is
+            optional and is sent only with the current request.
+          </p>
+        </div>
+        <div class="settings-grid">
+          <!--
+            The check button sits beside the field but outside the label, so clicking it
+            never activates the input through label activation.
+          -->
+          <div class="key-field">
+            <label>
+              <span>Gemini API key <small>optional</small></span>
+              <input
+                id="gemini-key"
+                type="password"
+                autocomplete="off"
+                placeholder="Leave blank for local NLP mode"
+              />
+            </label>
+            <button id="check-gemini-key" type="button" class="text-button">
+              Check my Gemini key
+            </button>
+            <small
+              id="gemini-key-status"
+              class="file-status"
+              data-state="default"
+              role="status"
+              aria-live="polite"
+            >
+              Not checked yet — the key is only sent when you run a check or a triage.
+            </small>
+          </div>
+          <label>
+            <span>Custom guidance JSON <small>optional</small></span>
+            <input
+              id="guidance-file"
+              type="file"
+              accept=".json,application/json"
+            />
+            <small
+              id="guidance-status"
+              class="file-status"
+              data-state="default"
+              role="status"
+              aria-live="polite"
+            >
+              No custom file selected — sample guidance will be used.
+            </small>
+          </label>
+        </div>
+        <a class="template-link" href="/api/templates/guidance.json" download>
+          Download guidance JSON template
+        </a>
+      </section>
+
+      <section class="panel controls" aria-labelledby="run-heading">
+        <div>
+          <h2 id="run-heading">Run triage</h2>
+          <p>Enter one claim, upload a CSV batch, or run the supplied samples.</p>
+        </div>
+
+        <form id="manual-form" class="manual-form">
+          <label>
+            <span>Claim ID</span>
+            <input
+              id="claim-id"
+              type="text"
+              maxlength="100"
+              placeholder="CLM-1005"
+              required
+            />
+          </label>
+          <label class="message-field">
+            <span>Claim message</span>
+            <textarea
+              id="claim-message"
+              maxlength="10000"
+              rows="5"
+              placeholder="Enter an English, Thai, or mixed-language claim message"
+              required
+            ></textarea>
+          </label>
+          <button type="submit">Run single claim</button>
+        </form>
+
+        <div class="divider"><span>or process a batch</span></div>
+
+        <form id="batch-form" class="batch-form">
+          <label>
+            <span>Claims CSV</span>
+            <input
+              id="claims-file"
+              type="file"
+              accept=".csv,text/csv"
+              required
+            />
+          </label>
+          <button type="submit" class="secondary">Run CSV batch</button>
+        </form>
+        <div class="inline-actions">
+          <a class="template-link" href="/api/templates/claims.csv" download>
+            Download claims CSV template
+          </a>
+          <button id="run-samples" type="button" class="text-button">
+            Run sample claims
+          </button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="results-heading">
+        <div class="results-heading">
+          <h2 id="results-heading">Results</h2>
+          <div class="result-actions">
+            <span id="result-count"></span>
+            <button id="download-results" type="button" disabled>
+              Download JSON
+            </button>
+          </div>
+        </div>
+        <div id="results" class="results">
+          <p class="empty">Run the sample claims to see structured triage output.</p>
+        </div>
+      </section>
+    </main>
+
+    <template id="result-template">
+      <article class="result-card">
+        <div class="result-topline">
+          <strong class="claim-id"></strong>
+          <span class="urgency"></span>
+        </div>
+        <h3 class="request-type"></h3>
+        <dl>
+          <div class="claim-message-row">
+            <dt>Claim message</dt>
+            <dd class="claim-message"></dd>
+          </div>
+          <div>
+            <dt>Relevant guidance</dt>
+            <dd class="guidance"></dd>
+          </div>
+          <div>
+            <dt>Recommended next action</dt>
+            <dd class="next-action"></dd>
+          </div>
+          <div>
+            <dt>Human review notes</dt>
+            <dd class="review-notes"></dd>
+          </div>
+          <div>
+            <dt>Confidence</dt>
+            <dd class="confidence"></dd>
+          </div>
+        </dl>
+      </article>
+    </template>
+
+    <!--
+      Blocking overlay for every long operation. It is `hidden` while idle, so assistive
+      technology ignores it, and it is never dismissable: guidance embedding and triage
+      cannot be cancelled mid-request.
+    -->
+    <div
+      id="loading-overlay"
+      class="loading-overlay"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="loading-message"
+      aria-busy="false"
+      hidden
+    >
+      <div id="loading-card" class="loading-card" tabindex="-1">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <p id="loading-message" class="loading-message" aria-live="assertive">
+          Working…
+        </p>
+        <p id="loading-hint" class="loading-hint" hidden></p>
+      </div>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

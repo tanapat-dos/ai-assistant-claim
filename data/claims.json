@@ -1,0 +1,26 @@
+[
+  {
+    "claim_id": "CLM-1001",
+    "message": "Customer reported a rear-end collision yesterday. Vehicle is still drivable. No injury mentioned. They are asking which repair shop they can use."
+  },
+  {
+    "claim_id": "CLM-1002",
+    "message": "Policyholder says water entered the car after heavy rain. They already removed damaged flooring. They are asking if emergency repair is covered. Possible mold concern."
+  },
+  {
+    "claim_id": "CLM-1003",
+    "message": "Third-party claimant says they have neck pain after an accident involving our insured. They are threatening legal action if nobody calls today."
+  },
+  {
+    "claim_id": "CLM-1004",
+    "message": "Customer submitted a receipt for a rental car for 14 days. Repair estimate is still pending. They ask for reimbursement."
+  },
+  {
+    "claim_id": "CLM-1005",
+    "message": "รถยังขับได้ ไม่มีผู้บาดเจ็บ อยากทราบว่าใช้ได้ที่อู่ไหนในเครือข่าย"
+  },
+  {
+    "claim_id": "CLM-1006",
+    "message": "A stone cracked the windscreen on the highway. No one is injured. Can you send a mobile glass technician today?"
+  }
+]

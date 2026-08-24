@@ -1,0 +1,452 @@
+:root {
+  color-scheme: light;
+  --ink: #17223b;
+  --muted: #667085;
+  --line: #dce2ec;
+  --panel: #ffffff;
+  --canvas: #f4f7fb;
+  --brand: #2457d6;
+  --brand-dark: #163b98;
+  --low: #247a52;
+  --medium: #a75a05;
+  --high: #b42318;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top right, #dbe7ff 0, transparent 28rem),
+    var(--canvas);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  width: min(980px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+.hero {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.hero > p:last-child,
+.controls > div > p,
+.status {
+  color: var(--muted);
+}
+
+.panel,
+.result-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  box-shadow: 0 14px 35px rgb(30 55 95 / 8%);
+}
+
+.controls,
+.settings {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.4rem;
+}
+
+.controls {
+  margin-bottom: 2.5rem;
+}
+
+.settings > div > p {
+  color: var(--muted);
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+button {
+  width: fit-content;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.8rem 1.1rem;
+  color: #fff;
+  background: var(--brand);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover {
+  background: var(--brand-dark);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+button.secondary {
+  align-self: end;
+  background: var(--ink);
+}
+
+.text-button {
+  padding: 0;
+  color: var(--brand);
+  background: transparent;
+}
+
+.text-button:hover {
+  color: var(--brand-dark);
+  background: transparent;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.divider::before,
+.divider::after {
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+  content: "";
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.manual-form {
+  grid-template-columns: minmax(180px, 0.35fr) 1fr;
+}
+
+.manual-form .message-field,
+.manual-form button {
+  grid-column: 1 / -1;
+}
+
+.batch-form {
+  grid-template-columns: 1fr auto;
+}
+
+label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+label small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* The Gemini key field, its check button and the check result share one grid cell. */
+.key-field {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+}
+
+.key-field > button {
+  justify-self: start;
+}
+
+.file-status {
+  min-height: 1.2rem;
+  line-height: 1.35;
+}
+
+/* The default and informational states of a status line, matching the tokens below. */
+.file-status[data-state="default"] {
+  color: var(--muted);
+}
+
+.file-status[data-state="info"] {
+  color: var(--brand);
+}
+
+.file-status[data-state="loading"] {
+  color: var(--brand);
+}
+
+.file-status[data-state="ready"] {
+  color: var(--low);
+  font-weight: 700;
+}
+
+.file-status[data-state="error"] {
+  color: var(--high);
+  font-weight: 700;
+}
+
+input[type="file"],
+input[type="text"],
+input[type="password"],
+textarea {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0.7rem;
+  color: var(--ink);
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.template-link {
+  width: fit-content;
+  color: var(--brand);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.inline-actions,
+.result-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.status {
+  min-height: 1.3rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.results-heading,
+.result-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.results-heading span {
+  color: var(--muted);
+}
+
+.results {
+  display: grid;
+  gap: 1rem;
+}
+
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 2rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.result-card {
+  padding: 1.4rem;
+}
+
+.claim-id {
+  color: var(--brand);
+}
+
+.urgency {
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  color: #fff;
+  background: var(--medium);
+  font-size: 0.75rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.urgency[data-level="low"] {
+  background: var(--low);
+}
+
+.urgency[data-level="high"] {
+  background: var(--high);
+}
+
+.request-type {
+  margin: 0.5rem 0 1.1rem;
+  text-transform: capitalize;
+}
+
+dl {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.claim-message-row {
+  border-left: 3px solid var(--brand);
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 0.9rem;
+  background: #f5f8ff;
+}
+
+.claim-message {
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+dt {
+  margin-bottom: 0.3rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+dd,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+code {
+  color: var(--brand-dark);
+  font-size: 0.85em;
+}
+
+/* Blocking loading overlay: covers the viewport, absorbs every pointer event, and sits
+   above the shell so nothing underneath can be clicked while an operation is in flight. */
+.loading-overlay {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  inset: 0;
+  padding: 1.5rem;
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+/* The UA `[hidden]` rule loses to the `display: grid` above, so it is restated here. */
+.loading-overlay[hidden] {
+  display: none;
+}
+
+.loading-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  width: min(30rem, 100%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 2rem 1.8rem;
+  background: var(--panel);
+  box-shadow: 0 14px 35px rgb(30 55 95 / 8%);
+  text-align: center;
+}
+
+.loading-card:focus {
+  outline: none;
+}
+
+.loading-card:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.loading-spinner {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 3px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: loading-spin 0.9s linear infinite;
+}
+
+.loading-message {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.loading-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    border-color: color-mix(in srgb, var(--brand) 22%, transparent);
+    border-top-color: var(--brand);
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 2rem 0;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .manual-form .message-field,
+  .manual-form button {
+    grid-column: auto;
+  }
+
+  .results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

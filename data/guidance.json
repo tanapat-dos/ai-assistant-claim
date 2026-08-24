@@ -1,0 +1,27 @@
+[
+  {
+    "doc_id": "AUTO-REPAIR-001",
+    "title": "Repair guidance",
+    "text": "For drivable vehicles, customers may choose an approved repair network shop or submit an estimate from another repair shop. Explain expected documentation and next steps. ภาษาไทย: สำหรับรถที่ยังขับได้ ลูกค้าสามารถเลือกอู่ซ่อมในเครือข่ายที่ได้รับอนุมัติ หรือส่งใบประเมินราคาจากอู่ซ่อมอื่น โปรดอธิบายเอกสารที่ต้องใช้และขั้นตอนถัดไป"
+  },
+  {
+    "doc_id": "AUTO-INJURY-002",
+    "title": "Third-party injury escalation",
+    "text": "Any third-party injury allegation, or legal risk should be escalated to a liability adjuster. Same day contact is recommended for urgent injury-related messages. ภาษาไทย: หากบุคคลภายนอกแจ้งว่าได้รับบาดเจ็บ เจ็บคอ ปวดคอ หรือมีความเสี่ยงทางกฎหมาย เช่น ขู่ฟ้องหรือเรียกร้องทางกฎหมาย ให้ส่งต่อผู้พิจารณาสินไหมด้านความรับผิด และควรติดต่อภายในวันเดียวกันเมื่อเป็นกรณีเร่งด่วน"
+  },
+  {
+    "doc_id": "AUTO-WATER-003",
+    "title": "Water damage",
+    "text": "Emergency mitigation may be appropriate when immediate action is required to prevent further damage. Coverage depends on policy terms, cause of loss, and documentation. Mold concerns require careful review. ภาษาไทย: กรณีน้ำเข้ารถ รถถูกน้ำท่วม หรือความเสียหายจากน้ำ อาจต้องดำเนินการฉุกเฉินเพื่อป้องกันความเสียหายเพิ่มเติม ความคุ้มครองขึ้นอยู่กับเงื่อนไขกรมธรรม์ สาเหตุ และเอกสารประกอบ ส่วนความกังวลเรื่องเชื้อราต้องได้รับการตรวจสอบอย่างรอบคอบ"
+  },
+  {
+    "doc_id": "AUTO-RENTAL-004",
+    "title": "Rental reimbursement",
+    "text": "Rental reimbursement depends on policy coverage, daily limits, total limits, repair status, and approval. Claims handlers should verify coverage before confirming reimbursement. ภาษาไทย: การเบิกค่ารถเช่าหรือค่ารถทดแทนขึ้นอยู่กับความคุ้มครอง วงเงินต่อวัน วงเงินรวม สถานะการซ่อม และการอนุมัติ ผู้ดูแลสินไหมต้องตรวจสอบความคุ้มครองก่อนยืนยันการชำระคืน"
+  },
+  {
+    "doc_id": "AUTO-GLASS-005",
+    "title": "Windscreen replacement",
+    "text": "Windscreen or glass damage may be repaired or replaced through an approved glass network. Confirm whether a mobile technician can attend and what photos or police report are required. ภาษาไทย: กระจกหน้ารถแตกหรือร้าว อาจซ่อมหรือเปลี่ยนผ่านเครือข่ายกระจกที่ได้รับอนุมัติ ตรวจสอบว่าช่างเคลื่อนที่ได้หรือไม่ และต้องใช้รูปถ่ายหรือใบแจ้งความหรือไม่"
+  }
+]
